@@ -1,6 +1,14 @@
+"use client";
+
+import Card, { mockedCampaigns } from "@/components/card";
 import { Button } from "@/components/ui/button";
+import { useEffect } from "react";
 
 export default function Home() {
+  useEffect(() => {
+    console.log("Welcome to the ShadCN Next.js project!");
+  });
+
   return (
     <div className="flex items-center justify-center min-h-screen p-4 md:p-8 bg-slate-50 dark:bg-slate-950">
       <div className="w-full max-w-2xl rounded-lg border bg-card text-card-foreground shadow-sm">
@@ -89,6 +97,15 @@ export default function Home() {
                 Check docs for router
               </a>
             </Button>
+          </div>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {mockedCampaigns.map((campaign, index) => (
+              <Card
+                key={index}
+                name={campaign.name}
+                description={campaign.description}
+              />
+            ))}
           </div>
         </div>
       </div>
