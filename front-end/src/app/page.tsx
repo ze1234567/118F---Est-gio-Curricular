@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Campaign } from "@/app/campaign";
+import { Campaign } from "@/domain/types";
+import Image from "next/image";
+import { getCampaigns } from "@/domain/api";
 
 export default function Home() {
   const [campaigns, setCampaigns] = useState<Campaign[]>([]);
@@ -10,13 +12,8 @@ export default function Home() {
   useEffect(() => {
     const fetchCampaigns = async () => {
       try {
-        const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL_INCLUDE_IMAGE}`);
-        if (!response.ok) {
-          throw new Error("Failed to fetch campaigns");
-        }
-        const data = await response.json();
-        console.log("Fetched campaigns:", data); // Log the fetched campaigns to the browser console
-        setCampaigns(data.data);
+        const campaignsData = await getCampaigns();
+        setCampaigns(campaignsData);
       } catch (error) {
         console.error("Error fetching campaigns:", error);
       } finally {
@@ -34,22 +31,25 @@ export default function Home() {
         <p>Loading campaigns...</p>
       ) : (
         <div>
-          <h1>Campaigns</h1>
+          <h1 className="text-4xl font-bold mb-4">Campaigns:</h1>{" "}
+          {/*Usar Tailwind (No inline styling)*/}
           <ul>
             {/* Map over the campaigns array and display each campaign */}
             {campaigns.map((campaign, index) => (
-              <li key={index}>
+              <li key={index} className="mb-4">
+                {" "}
+                {/* Move key to parent element and add margin bottom */}
                 <h2>Title: {campaign.title}</h2>
                 <p>Short Description: {campaign.shortDesc}</p>
-                <p>Long Description: {campaign.longDesc}</p>
                 <p>Quantity: {campaign.quantity}</p>
                 {campaign.image ? (
                   <div>
                     <p>Image:</p>
-                    <img
-                      src={`${process.env.NEXT_PUBLIC_API_URL_INCLUDE_IMAGE}${campaign.image}`}
+                    <Image
+                      src={`${process.env.NEXT_PUBLIC_STRAPI_URL}${campaign.image.formats.thumbnail.url}`}
                       alt={campaign.title}
-                      style={{ width: "200px" }}
+                      width={200}
+                      height={200} //Usar Tailwind (No inline styling)
                     />
                   </div>
                 ) : (
