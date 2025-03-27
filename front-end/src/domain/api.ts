@@ -36,19 +36,14 @@ export const getCampaignByTitle = async (
   encodedTitle: string
 ): Promise<Campaign> => {
   try {
-    const decodedTitle = decodeURIComponent(encodedTitle); // Decode the URL-encoded title
+    const decodedTitle = decodeURIComponent(encodedTitle);
 
-    //strapi sdk always returns an array, we cant just promise a Campaign instead of Campaign[]
     const response = await strapi.request<{ data: Campaign[] }>(
       "get",
       "/campaigns",
       {
         params: {
-          populate: {
-            image: {
-              fields: ["formats"],
-            },
-          },
+          populate: ["image"], 
           fields: ["title", "quantity", "longDesc", "publishedAt"],
           filters: {
             title: {

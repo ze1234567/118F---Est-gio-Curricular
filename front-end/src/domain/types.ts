@@ -3,8 +3,7 @@ export interface Campaign {
   quantity: number;
   shortDesc?: string;
   longDesc?: string;
-  image?: Image;
-  url?: string;
+  image: Image;
   publishedAt:string;
 }
 
@@ -17,6 +16,7 @@ export interface Image {
   width?: number;
   height?: number;
   formats?: Formats;
+  url?: string;
 }
 
 export interface Formats {

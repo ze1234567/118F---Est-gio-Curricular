@@ -70,7 +70,7 @@ export default function CampaignPage({
         {/* Campaign image - only shown if exists */}
         {campaign.image && (
           <Image
-            src={`${process.env.NEXT_PUBLIC_STRAPI_URL}${campaign.image?.formats?.thumbnail?.url || ''}`}
+            src={`${process.env.NEXT_PUBLIC_STRAPI_URL}${campaign.image.url}`}
             alt={campaign.title}
             width={400}
             height={300}
