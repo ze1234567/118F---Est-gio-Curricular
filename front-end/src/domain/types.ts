@@ -5,7 +5,7 @@ export interface Campaign {
   longDesc?: string;
   image?: Image;
   url?: string;
-  //date or publishedAt:string;
+  publishedAt:string;
 }
 
 export interface Image {

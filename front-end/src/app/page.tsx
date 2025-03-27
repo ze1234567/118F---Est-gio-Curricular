@@ -44,6 +44,9 @@ export default function Home() {
                   <h2>Title: {campaign.title}</h2>
                   <p>Short Description: {campaign.shortDesc}</p>
                   <p>Quantity: {campaign.quantity}</p>
+                    <p>
+                    PublishedAt: {new Date(campaign.publishedAt).toLocaleDateString()}
+                  </p>
                   {campaign.image?.formats?.thumbnail?.url ? (
                     <Image
                       src={`${process.env.NEXT_PUBLIC_STRAPI_URL}${campaign.image.formats.thumbnail.url}`}

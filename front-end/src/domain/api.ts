@@ -15,7 +15,7 @@ export const getCampaigns = async (): Promise<Campaign[]> => {
       {
         params: {
           populate: ["image"],
-          fields: ["title", "shortDesc", "quantity"],
+          fields: ["title", "shortDesc", "quantity", "publishedAt"],
         },
       }
     );
@@ -24,14 +24,8 @@ export const getCampaigns = async (): Promise<Campaign[]> => {
       throw new Error("No campaigns found");
     }
 
-    console.log("Raw Data: ", response.data);
-
-    return response.data.map(({ title, shortDesc, quantity, image }) => ({
-      title,
-      shortDesc,
-      quantity,
-      image,
-    }));
+    console.log("Raw Data: ", response.data);//test
+    return response.data
   } catch (error) {
     console.error("Error fetching campaigns:", error);
     return [];
@@ -55,7 +49,7 @@ export const getCampaignByTitle = async (
               fields: ["formats"],
             },
           },
-          fields: ["title", "quantity", "longDesc"],
+          fields: ["title", "quantity", "longDesc", "publishedAt"],
           filters: {
             title: {
               $eq: decodedTitle,
@@ -68,7 +62,7 @@ export const getCampaignByTitle = async (
     if (response.data.length === 0) {
       throw new Error(`No campaign found with title: ${decodedTitle}`);
     }
-    console.log("Raw Data: ", response.data);
+    console.log("Raw Data: ", response.data);//test
 
     return response.data[0];
   } catch (error) {

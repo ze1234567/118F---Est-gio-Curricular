@@ -59,13 +59,17 @@ export default function CampaignPage({
 
       {/* Campaign detail container */}
       <div className="max-w-2xl mx-auto mt-8">
-        {/* Campaign title */}
-        <h1 className="text-4xl font-bold mb-6">{campaign.title}</h1>
+        {/* Campaign title and date */}
+        <div className="mb-6">
+          <h1 className="text-4xl font-bold">{campaign.title}</h1>
+          <p className="text-gray-500 mt-2">
+            Published: {new Date(campaign.publishedAt).toLocaleDateString()}
+          </p>
+        </div>
 
         {/* Campaign image - only shown if exists */}
         {campaign.image && (
           <Image
-          //usar foto inteira
             src={`${process.env.NEXT_PUBLIC_STRAPI_URL}${campaign.image?.formats?.thumbnail?.url || ''}`}
             alt={campaign.title}
             width={400}
