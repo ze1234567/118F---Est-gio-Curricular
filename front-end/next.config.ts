@@ -4,10 +4,10 @@ const nextConfig: NextConfig = {
   images: {
     remotePatterns: [
       {
-        protocol: "http",
-        hostname: "localhost",
-        port: "1337",
-        pathname: "/uploads/**",
+        protocol: process.env.NEXT_API_PROTOCOL as "http" | "https",
+        hostname: process.env.NEXT_API_HOST || "localhost",
+        port: process.env.NEXT_API_PORT,
+        pathname: process.env.NEXT_API_PATH,
       },
     ],
   },
