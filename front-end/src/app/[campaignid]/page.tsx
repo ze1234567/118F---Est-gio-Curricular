@@ -1,1 +1,0 @@
-//paginas das campanhas. Retirar parametros do url o ID da campanha e fazer fetch

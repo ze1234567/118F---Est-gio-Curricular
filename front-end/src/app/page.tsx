@@ -4,10 +4,11 @@ import { useEffect, useState } from "react";
 import { Campaign } from "@/domain/types";
 import Image from "next/image";
 import { getCampaigns } from "@/domain/api";
+import Link from "next/link";
 
 export default function Home() {
   const [campaigns, setCampaigns] = useState<Campaign[]>([]);
-  const [loading, setLoading] = useState<boolean>(true); // Used to know when to show the skeleton loader (TODO: Add skeleton loader)
+  const [loading, setLoading] = useState<boolean>(true); // Used to know when to show the skeleton loader
 
   useEffect(() => {
     const fetchCampaigns = async () => {
@@ -26,35 +27,36 @@ export default function Home() {
 
   return (
     <div>
-      {/* Show a loading message while data is being fetched */}
       {loading ? (
         <p>Loading campaigns...</p>
       ) : (
         <div>
-          <h1 className="text-4xl font-bold mb-4">Campaigns:</h1>{" "}
           {/*Usar Tailwind (No inline styling)*/}
+          <h1 className="text-4xl font-bold mb-4">Campaigns: </h1>
           <ul>
             {/* Map over the campaigns array and display each campaign */}
             {campaigns.map((campaign, index) => (
               <li key={index} className="mb-4">
-                {" "}
-                {/* Move key to parent element and add margin bottom */}
-                <h2>Title: {campaign.title}</h2>
-                <p>Short Description: {campaign.shortDesc}</p>
-                <p>Quantity: {campaign.quantity}</p>
-                {campaign.image ? (
-                  <div>
-                    <p>Image:</p>
+                <Link
+                  href={`/campaign/${campaign.title}`}
+                  className="block p-4 border rounded-lg hover:shadow-lg transition-shadow cursor-pointer"
+                >
+                  <h2>Title: {campaign.title}</h2>
+                  <p>Short Description: {campaign.shortDesc}</p>
+                  <p>Quantity: {campaign.quantity}</p>
+                  {campaign.image?.formats?.thumbnail?.url ? (
                     <Image
                       src={`${process.env.NEXT_PUBLIC_STRAPI_URL}${campaign.image.formats.thumbnail.url}`}
                       alt={campaign.title}
-                      width={200}
-                      height={200} //Usar Tailwind (No inline styling)
+                      width={400}
+                      height={300}
+                      priority={index < 4}
+                      className="w-64 h-48 object-cover rounded-lg mt-2"
                     />
-                  </div>
-                ) : (
-                  <p>Image: No image available</p>
-                )}
+                  ) : (
+                    <p>No image available</p>
+                  )}
+                </Link>
               </li>
             ))}
           </ul>
