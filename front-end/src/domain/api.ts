@@ -1,4 +1,3 @@
-import { GalleryThumbnails } from "lucide-react";
 import { Campaign } from "./types";
 import Strapi from "strapi-sdk-js";
 
@@ -17,11 +16,11 @@ export const getCampaigns = async (): Promise<Campaign[]> => {
         params: {
           populate: {
             image: {
-              fields: ["formats"]
-            }
+              fields: ["formats"],
+            },
           },
-          fields: ["title", "shortDesc", "quantity", "publishedAt"]
-        }
+          fields: ["title", "shortDesc", "quantity", "publishedAt"],
+        },
       }
     );
 
@@ -29,17 +28,8 @@ export const getCampaigns = async (): Promise<Campaign[]> => {
       throw new Error("No campaigns found");
     }
 
-    const campaigns = response.data.map((campaign) => ({
-      ...campaign,
-      image: {
-        formats: {
-          thumbnail: campaign.image?.formats?.thumbnail || undefined,
-        },
-      },
-    }));
-
-    console.log("Processed Data: ", campaigns); // test
-    return campaigns;
+    //console.log("Raw Data: ", response.data);//test
+    return response.data
   } catch (error) {
     console.error("Error fetching campaigns:", error);
     return [];
@@ -60,7 +50,7 @@ export const getCampaignByTitle = async (
           populate: {
             image: {
               fields: ["url"],
-            },
+            }
           },
           fields: ["title", "quantity", "longDesc", "publishedAt"],
           filters: {
@@ -75,7 +65,7 @@ export const getCampaignByTitle = async (
     if (response.data.length === 0) {
       throw new Error(`No campaign found with title: ${decodedTitle}`);
     }
-    console.log("Raw Data: ", response.data); //test
+    console.log("Raw Data: ", response.data);//test
 
     return response.data[0];
   } catch (error) {
