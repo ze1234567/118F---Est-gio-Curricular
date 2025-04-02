@@ -74,6 +74,7 @@ export default function CampaignPage({
             alt={campaign.title}
             width={400}
             height={300}
+            priority={true}
             className="w-full h-auto object-cover rounded-lg mb-6"
           />
         )}
