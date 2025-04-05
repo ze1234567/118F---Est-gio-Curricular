@@ -8,14 +8,6 @@ export interface Campaign {
 }
 
 export interface Image {
-  formats?: Formats;
-  url?: string;
+  url: string;
 }
 
-export interface Formats {
-  thumbnail?: Thumbnail;
-}
-
-export interface Thumbnail {
-  url?: string;
-}
