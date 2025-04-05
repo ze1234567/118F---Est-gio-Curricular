@@ -16,7 +16,7 @@ export const getCampaigns = async (): Promise<Campaign[]> => {
         params: {
           populate: {
             image: {
-              fields: ["formats"],
+              fields: ["url"],
             },
           },
           fields: ["title", "shortDesc", "quantity", "publishedAt"],
@@ -28,7 +28,7 @@ export const getCampaigns = async (): Promise<Campaign[]> => {
       throw new Error("No campaigns found");
     }
 
-    //console.log("Raw Data: ", response.data);//test
+    console.log("Raw Data: ", response.data);//test
     return response.data
   } catch (error) {
     console.error("Error fetching campaigns:", error);

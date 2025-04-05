@@ -5,6 +5,7 @@ import { Campaign } from "@/domain/types";
 import Image from "next/image";
 import { getCampaigns } from "@/domain/api";
 import Link from "next/link";
+import { getThumbnailUrl } from "@/utils/imageUtils";
 
 export default function Home() {
   const [campaigns, setCampaigns] = useState<Campaign[]>([]);
@@ -15,6 +16,13 @@ export default function Home() {
       try {
         const campaignsData = await getCampaigns();
         setCampaigns(campaignsData);
+
+        campaignsData.forEach((element) => {
+          console.log(
+            "Thumbnail url: ",
+            getThumbnailUrl(element.image?.url ?? "")
+          );
+        });
       } catch (error) {
         console.error("Error fetching campaigns:", error);
       } finally {
@@ -44,21 +52,18 @@ export default function Home() {
                   <h2>Title: {campaign.title}</h2>
                   <p>Short Description: {campaign.shortDesc}</p>
                   <p>Quantity: {campaign.quantity}</p>
-                    <p>
-                    PublishedAt: {new Date(campaign.publishedAt).toLocaleDateString()}
+                  <p>
+                    PublishedAt:{" "}
+                    {new Date(campaign.publishedAt).toLocaleDateString()}
                   </p>
-                  {campaign.image?.formats?.thumbnail?.url ? (
                     <Image
-                      src={`${process.env.NEXT_PUBLIC_STRAPI_URL}${campaign.image.formats.thumbnail.url}`}
+                      src={process.env.NEXT_PUBLIC_STRAPI_URL + getThumbnailUrl(campaign.image.url)}
                       alt={campaign.title}
                       width={400}
                       height={300}
                       priority={index < 4}
                       className="w-64 h-48 object-cover rounded-lg mt-2"
                     />
-                  ) : (
-                    <p>No image available</p>
-                  )}
                 </Link>
               </li>
             ))}
