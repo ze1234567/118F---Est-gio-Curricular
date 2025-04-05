@@ -20,7 +20,7 @@
     "react-dom": "^19.0.0",
     "remark": "^15.0.1",
     "remark-html": "^16.0.1",
-    "strapi-sdk-js": "^2.3.4",
+    "strapi-sdk-js": "^3.0.0",
     "tailwind-merge": "^3.0.2",
     "tailwindcss-animate": "^1.0.7"
   },
