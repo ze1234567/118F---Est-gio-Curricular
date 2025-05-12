@@ -5,20 +5,17 @@ import { Campaign } from "@/domain/types";
 import Image from "next/image";
 import Link from "next/link";
 import { getCampaignByTitle } from "@/domain/api";
-import { convertMarkdownToHtml } from "@/utils/markdown";
+import ReactMarkdown from "react-markdown";
 
-// Campaign detail page component that receives the URL parameter
 export default function CampaignPage({
-  params, // Next.js provides URL parameters through params
+  params,
 }: {
   params: Promise<{ campaigntitle: string }>;
 }) {
   const resolvedParams = use(params);
   const [campaign, setCampaign] = useState<Campaign | null>(null);
   const [loading, setLoading] = useState(true);
-  //const [htmlContent, setHtmlContent] = useState<string>("");
 
-  // Effect to fetch campaign data when component mounts or URL changes
   useEffect(() => {
     const fetchCampaign = async () => {
       try {
@@ -26,12 +23,6 @@ export default function CampaignPage({
           resolvedParams.campaigntitle
         );
         setCampaign(campaignData);
-
-        /* Convert markdown to HTML if longDesc exists
-        if (campaignData.longDesc) {
-          const html = await convertMarkdownToHtml(campaignData.longDesc);
-          setHtmlContent(html);
-        }*/
       } catch (error) {
         console.error("Error fetching campaign:", error);
         setCampaign(null);
@@ -46,7 +37,6 @@ export default function CampaignPage({
   if (loading) return <p>Loading campaign details...</p>;
   if (!campaign) return <p>Campaign not found</p>;
 
-  // Render campaign details
   return (
     <div className="p-6">
       {/* Back navigation link */}
@@ -67,7 +57,6 @@ export default function CampaignPage({
           </p>
         </div>
 
-        {/* Campaign image - only shown if exists */}
         {campaign.image && (
           <Image
             src={`${process.env.NEXT_PUBLIC_STRAPI_URL}${campaign.image.url}`}
@@ -82,7 +71,15 @@ export default function CampaignPage({
         {/* Campaign details section */}
         <div className="space-y-4">
           <p className="text-xl">{campaign.shortDesc}</p>
-          <p className="text-gray-700">{campaign.longDesc}</p>
+          <h2 className="font-semibold text-lg">Long Description:</h2>
+          {/* Render long description as Markdown */}
+          {campaign.longDesc ? (
+            <div className="prose prose-lg">
+              <ReactMarkdown>{campaign.longDesc}</ReactMarkdown>
+            </div>
+          ) : (
+            <p>No description available.</p>
+          )}
           <p className="font-semibold">Quantity: {campaign.quantity}</p>
         </div>
       </div>

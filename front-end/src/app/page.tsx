@@ -6,70 +6,96 @@ import Image from "next/image";
 import { getCampaigns } from "@/domain/api";
 import Link from "next/link";
 import { getThumbnailUrl } from "@/utils/imageUtils";
+import Slogan from "../components/slogan";
+import Info from "@/components/info";
 
 export default function Home() {
   const [campaigns, setCampaigns] = useState<Campaign[]>([]);
   const [loading, setLoading] = useState<boolean>(true); // Used to know when to show the skeleton loader
+  const [currentPage, setCurrentPage] = useState<number>(1); // Current page
+  const [hasMore, setHasMore] = useState<boolean>(true); // Indicates whether there are more campaigns to fetch
 
   useEffect(() => {
     const fetchCampaigns = async () => {
+      setLoading(true); // Set loading to true before starting the fetch
       try {
-        const campaignsData = await getCampaigns();
-        setCampaigns(campaignsData);
+        const campaignsData = await getCampaigns(currentPage);
 
-        campaignsData.forEach((element) => {
-          console.log(
-            "Thumbnail url: ",
-            getThumbnailUrl(element.image?.url ?? "")
-          );
-        });
+        // Append new campaigns to the existing list
+        setCampaigns((prevCampaigns) => [...prevCampaigns, ...campaignsData]);
+
+        // Check if there are more campaigns in the next page
+        const nextPageData = await getCampaigns(currentPage + 1);
+        if (nextPageData.length === 0) {
+          setHasMore(false); // No more campaigns to fetch
+        }
       } catch (error) {
         console.error("Error fetching campaigns:", error);
       } finally {
-        setLoading(false);
+        setLoading(false); // Set loading to false after the fetch is complete
       }
     };
 
     fetchCampaigns();
-  }, []);
+  }, [currentPage]);
+
+  const loadMoreCampaigns = () => {
+    setCurrentPage((prevPage) => prevPage + 1); // Increment the current page
+  };
 
   return (
     <div>
-      {loading ? (
-        <p>Loading campaigns...</p>
-      ) : (
-        <div>
-          {/*Usar Tailwind (No inline styling)*/}
-          <h1 className="text-4xl font-bold mb-4">Campaigns: </h1>
-          <ul>
-            {/* Map over the campaigns array and display each campaign */}
-            {campaigns.map((campaign, index) => (
-              <li key={index} className="mb-4">
-                <Link
-                  href={`/campaign/${campaign.title}`}
-                  className="block p-4 border rounded-lg hover:shadow-lg transition-shadow cursor-pointer"
+      <div>
+        <Slogan />
+        <Info />
+        <div className="flex justify-center items-center min-h-screen">
+          {loading && campaigns.length === 0 ? (
+            <p>Loading campaigns...</p>
+          ) : (
+            <div className="max-w-2xl w-full bg-white p-6 rounded-lg">
+              <ul>
+                {/* Map over the campaigns array and display each campaign */}
+                {campaigns.map((campaign, index) => (
+                  <li key={campaign.title} className="mb-4">
+                    <Link
+                      href={`/campaign/${campaign.title}`}
+                      className="block p-4 border rounded-lg"
+                    >
+                      <h2>Title: {campaign.title}</h2>
+                      <p>Short Description: {campaign.shortDesc}</p>
+                      <p>Quantity: {campaign.quantity}</p>
+                      <p>
+                        PublishedAt:{" "}
+                        {new Date(campaign.publishedAt).toLocaleDateString()}
+                      </p>
+                      <Image
+                        src={
+                          process.env.NEXT_PUBLIC_STRAPI_URL +
+                          getThumbnailUrl(campaign.image.url)
+                        }
+                        alt={campaign.title}
+                        width={400}
+                        height={300}
+                        priority={index < 4}
+                        className="w-64 h-48 object-cover rounded-lg mt-2"
+                      />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              {/* "And more" Button */}
+              {hasMore && (
+                <button
+                  onClick={loadMoreCampaigns}
+                  className="mt-4 px-6 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition"
                 >
-                  <h2>Title: {campaign.title}</h2>
-                  <p>Short Description: {campaign.shortDesc}</p>
-                  <p>Quantity: {campaign.quantity}</p>
-                  <p>
-                    PublishedAt:{" "}
-                    {new Date(campaign.publishedAt).toLocaleDateString()}
-                  </p>
-                    <Image
-                      src={process.env.NEXT_PUBLIC_STRAPI_URL + getThumbnailUrl(campaign.image.url)}
-                      alt={campaign.title}
-                      width={400}
-                      height={300}
-                      priority={index < 4}
-                      className="w-64 h-48 object-cover rounded-lg mt-2"
-                    />
-                </Link>
-              </li>
-            ))}
-          </ul>
+                  And more
+                </button>
+              )}
+            </div>
+          )}
         </div>
-      )}
+      </div>
     </div>
   );
 }

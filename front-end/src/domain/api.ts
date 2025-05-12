@@ -7,13 +7,18 @@ const strapi = new Strapi({
   prefix: "/api",
 });
 
-export const getCampaigns = async (): Promise<Campaign[]> => {
+export const getCampaigns = async (offsetPage : number): Promise<Campaign[]> => {
   try {
     const response = await strapi.request<{ data: Campaign[] }>(
       "get",
       "/campaigns",
       {
         params: {
+    
+          pagination: {
+            page: offsetPage,
+            pageSize: 4,
+          },
           populate: {
             image: {
               fields: ["url"],
@@ -28,7 +33,7 @@ export const getCampaigns = async (): Promise<Campaign[]> => {
       throw new Error("No campaigns found");
     }
 
-    console.log("Raw Data: ", response.data);//test
+    //console.log("Raw Data: ", response.data);//test
     return response.data
   } catch (error) {
     console.error("Error fetching campaigns:", error);
@@ -65,7 +70,7 @@ export const getCampaignByTitle = async (
     if (response.data.length === 0) {
       throw new Error(`No campaign found with title: ${decodedTitle}`);
     }
-    console.log("Raw Data: ", response.data);//test
+    //console.log("Raw Data: ", response.data);//test
 
     return response.data[0];
   } catch (error) {

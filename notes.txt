@@ -1,0 +1,22 @@
+Notes:
+    - TypeScript implicitly maps Strapi entity attributes to Next.js attributes when their names match
+    - The NEXT_PUBLIC_ prefix is required in Next.js to expose the variable to the client-side code
+    - This double-calling behavior is likely due to React's Strict Mode, which intentionally double-invokes certain lifecycle methods and effects in development to help identify potential issues.
+    - Strapi sdk always returns an array, we cant just promise a Campaign instead of Campaign[] even for the SingleCampaign page
+
+TODO:
+    - Começar a fazer as divs principais do site
+    - Add skeleton loader
+    - Ver exatamente toda a estilização(tailwind) do header, slogan e footer
+    - Adicionar padding no layout
+    - Usar Tailwind styling
+
+DONE:
+    - 4 campanhas na pagina principal. "And more" tras mais 4
+    - Correr eslint
+
+Dúvidas:
+    - fix markdown display (troquei. algumas coisas ainda não funcionam. Tem de ser o Tailwind a estilizar os Headings?)
+    - React chama o useEffect 2 vezes em dev mode(Duplica as 4 primeiras campanhas). Funciona bem em prod mode. Tenho de fazer essa verificação?
+    - Os botoes vao ter links? Quais?
+    - Os divs nao estao exatamente divididos nem alinhados
