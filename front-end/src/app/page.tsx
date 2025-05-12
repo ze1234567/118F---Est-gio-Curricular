@@ -8,6 +8,7 @@ import Link from "next/link";
 import { getThumbnailUrl } from "@/utils/imageUtils";
 import Slogan from "../components/slogan";
 import Info from "@/components/info";
+import { Button } from "@/components/ui/button";
 
 export default function Home() {
   const [campaigns, setCampaigns] = useState<Campaign[]>([]);
@@ -22,7 +23,20 @@ export default function Home() {
         const campaignsData = await getCampaigns(currentPage);
 
         // Append new campaigns to the existing list
-        setCampaigns((prevCampaigns) => [...prevCampaigns, ...campaignsData]);
+        setCampaigns((prevCampaigns) => {
+          // Create a Set of existing campaign IDs for quick lookup
+          const existingIds = new Set(
+            prevCampaigns.map((campaign) => campaign.id)
+          );
+
+          // Filter out campaigns that already exist in the state
+          const newCampaigns = campaignsData.filter(
+            (campaign) => !existingIds.has(campaign.id)
+          );
+
+          // Append only the unique campaigns
+          return [...prevCampaigns, ...newCampaigns];
+        });
 
         // Check if there are more campaigns in the next page
         const nextPageData = await getCampaigns(currentPage + 1);
@@ -42,6 +56,10 @@ export default function Home() {
   const loadMoreCampaigns = () => {
     setCurrentPage((prevPage) => prevPage + 1); // Increment the current page
   };
+
+  useEffect(() => {
+    console.log("Campaigns:", campaigns);
+  }, [campaigns]);
 
   return (
     <div>
@@ -83,14 +101,10 @@ export default function Home() {
                   </li>
                 ))}
               </ul>
-              {/* "And more" Button */}
               {hasMore && (
-                <button
-                  onClick={loadMoreCampaigns}
-                  className="mt-4 px-6 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition"
-                >
+                <Button onClick={loadMoreCampaigns} variant={"secondary"}>
                   And more
-                </button>
+                </Button>
               )}
             </div>
           )}

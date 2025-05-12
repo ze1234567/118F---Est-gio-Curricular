@@ -1,4 +1,5 @@
 import React from "react";
+import { Button } from "./ui/button";
 
 const Slogan: React.FC = () => {
   return (
@@ -6,20 +7,22 @@ const Slogan: React.FC = () => {
       <div className="container mx-auto text-center">
         {/* Main Title */}
         <h1 className="text-4xl font-bold text-gray-800 mb-4">
-          Join the <span className="text-yellow-500">Gold</span> Standard of Giving
+          Join the <span className="text-yellow-500">Gold</span> Standard of
+          Giving
         </h1>
         {/* Subtitle */}
         <p className="text-sm text-gray-600 mb-8">
-          Making a difference, one generous heart at a time. CSGold brings luxury and compassion together for a brighter tomorrow.
+          Making a difference, one generous heart at a time. CSGold brings
+          luxury and compassion together for a brighter tomorrow.
         </p>
         {/* Buttons */}
         <div className="flex justify-center space-x-4 mb-12">
           <button className="px-6 py-3 bg-yellow-500 text-white rounded-lg hover:bg-yellow-600 transition">
             Donate Now
           </button>
-          <button className="px-6 py-3 bg-gray-200 text-gray-800 rounded-lg hover:bg-gray-300 transition">
+          <Button variant={"secondary"} size={"lg"}>
             Learn More
-          </button>
+          </Button>
         </div>
         {/* Statistics Section */}
         <h2 className="text-2xl font-semibold text-gray-800 mb-4">
@@ -27,19 +30,24 @@ const Slogan: React.FC = () => {
         </h2>
         {/* Description */}
         <p className="text-sm text-gray-600 mb-8">
-          Our mission is to transform lives by connecting the spirit of giving with meaningful action.
+          Our mission is to transform lives by connecting the spirit of giving
+          with meaningful action.
         </p>
         {/* Statistics */}
         <div className="flex justify-center space-x-16">
           {/* Statistic 1 */}
           <div className="text-center">
             <p className="text-3xl font-bold text-yellow-500">$5m+</p>
-            <p className="text-sm text-gray-600">In donations raised globally.</p>
+            <p className="text-sm text-gray-600">
+              In donations raised globally.
+            </p>
           </div>
           {/* Statistic 2 */}
           <div className="text-center">
             <p className="text-3xl font-bold text-yellow-500">10,000+</p>
-            <p className="text-sm text-gray-600">Individuals positively impacted.</p>
+            <p className="text-sm text-gray-600">
+              Individuals positively impacted.
+            </p>
           </div>
           {/* Statistic 3 */}
           <div className="text-center">
