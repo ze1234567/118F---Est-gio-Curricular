@@ -1,23 +1,29 @@
 import React from "react";
 import { Button } from "./ui/button";
-import "../styles/colors.css";
-
+import Image from "next/image";
 //Page header component
 //Faltam links
 const Header: React.FC = () => {
   return (
     <header className="w-full bg-white">
-      <nav className="container mx-auto flex justify-center items-center py-6">
-        <div className="flex gap-4 items-center h-4">
-          <Button variant={"link"} /*onClick={"Scroll down"}*/ >{/*Mudar a hard coded color para a variavel definida em colors.css*/}
-            Our Mission
-          </Button>
-          <button className="text-xs textColor hover:underline ">
-            Partners
-          </button>
-          <button className="text-xs textColor hover:underline">Donate</button>
-        </div>
-      </nav>
+      <div className="justify-center flex items-center space-x-20 h-4">
+        <Image src="assets/logo.svg" alt="RF" width={36} height={17} />
+        <Button
+          variant={"smallLink"}
+          size={"small"} /*onClick={"Scroll down"}*/
+        >
+          Our Mission
+        </Button>
+        <Button
+          variant={"smallLink"}
+          size={"small"} /*onClick={"Scroll down"}*/
+        >
+          Partners
+        </Button>
+        <Button variant={"smallLink"} size={"small"}>
+          Donate
+        </Button>
+      </div>
     </header>
   );
 };
