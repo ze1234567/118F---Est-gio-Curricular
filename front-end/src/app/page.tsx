@@ -7,7 +7,6 @@ import { getCampaigns } from "@/domain/api";
 import Link from "next/link";
 import { getThumbnailUrl } from "@/utils/imageUtils";
 import Slogan from "../components/slogan";
-import Info from "@/components/info";
 import { Button } from "@/components/ui/button";
 
 export default function Home() {
@@ -65,7 +64,6 @@ export default function Home() {
     <div>
       <div>
         <Slogan />
-        <Info />
         <div className="flex justify-center items-center min-h-screen">
           {loading && campaigns.length === 0 ? (
             <p>Loading campaigns...</p>
@@ -102,10 +100,17 @@ export default function Home() {
                 ))}
               </ul>
               {hasMore && (
-                <Button onClick={loadMoreCampaigns} variant={"secondary"}>
+                <Button onClick={loadMoreCampaigns} variant={"white"}>
                   And more
                 </Button>
               )}
+              <Image
+                src="assets/rightFade.svg"
+                alt="RF"
+                width={100} // Specify the width
+                height={50} // Specify the height
+                style={{ width: "auto", height: "auto" }}
+              />
             </div>
           )}
         </div>
