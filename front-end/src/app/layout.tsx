@@ -16,7 +16,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="antialiased font-aeonik pl-23 pr-23 pt-18">
+      <body className="p-23"> { /*padding geral da webpage*/ }
         <Header />
         {children}
         <Footer />
