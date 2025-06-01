@@ -1,7 +1,6 @@
 import * as React from "react";
 import { Slot } from "@radix-ui/react-slot";
 import { cva, type VariantProps } from "class-variance-authority";
-
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
@@ -9,19 +8,21 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
+        smallLink:
+          "text-black font-[Aeonik Pro TRIAL] text-[14px] hover:underline cursor-pointer ",
+        donateNow:
+          "text-white text-sm font-medium cursor-pointer font-[Aeonik Pro TRIAL] bg-gold hover:bg-gold/90 focus-visible:ring-gold/20 dark:focus-visible:ring-gold/40",
+        makeADonation:
+          "bg-gold text-white shadow-xs hover:bg-gold/90 focus-visible:ring-gold/20 dark:focus-visible:ring-gold/40 cursor-pointer",
+        white:
+          " px-[10px] bg-white text-secondary-foreground shadow-xs hover:bg-secondary/80 rounded-md text-sm cursor-pointer",
         default:
-          "bg-primary text-primary-foreground shadow-xs hover:bg-primary/90",
-        destructive:
-          "bg-destructive text-white shadow-xs hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40",
-        outline:
-          "border border-input bg-background shadow-xs hover:bg-accent hover:text-accent-foreground",
-        secondary:
-          "bg-white text-secondary-foreground shadow-xs hover:bg-secondary/80 rounded-md text-sm ",
-        ghost: "hover:bg-accent hover:text-accent-foreground",
-        link: "text-primary underline-offset-4 hover:underline",
+          "bg-white text-secondary-foreground shadow-xs hover:bg-secondary/80 rounded-md text-sm  cursor-pointer",
       },
       size: {
-        default: "h-9 px-4 py-2 has-[>svg]:px-3",
+        small: "h-4",
+        large: "h-8 w-27 ",
+        large2: "h-8 w-[85px]",
         sm: "h-8 rounded-md gap-1.5 px-3 has-[>svg]:px-2.5",
         lg: "h-10 rounded-md px-6 has-[>svg]:px-4",
         icon: "size-9",
@@ -29,7 +30,7 @@ const buttonVariants = cva(
     },
     defaultVariants: {
       variant: "default",
-      size: "default",
+      size: "large",
     },
   }
 );
