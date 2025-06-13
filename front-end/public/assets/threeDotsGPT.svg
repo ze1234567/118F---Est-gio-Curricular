@@ -1,0 +1,18 @@
+<svg width="20" height="200" viewBox="0 0 20 200" xmlns="http://www.w3.org/2000/svg">
+  <!-- Top: Rounded top half -->
+  <path d="M5,60 
+           A5,5 0 0 1 15,60 
+           L15,70 
+           L5,70 
+           Z" fill="gray" />
+
+  <!-- Middle: Shorter rectangle -->
+  <rect x="5" y="90" width="10" height="20" fill="gray" />
+
+  <!-- Bottom: Rounded bottom half -->
+  <path d="M5,130 
+           L15,130 
+           L15,140 
+           A5,5 0 0 1 5,140 
+           Z" fill="gray" />
+</svg>

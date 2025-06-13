@@ -2,18 +2,21 @@
 
 import { useEffect, useState } from "react";
 import { Campaign } from "@/domain/types";
-import Image from "next/image";
 import { getCampaigns } from "@/domain/api";
-import Link from "next/link";
-import { getThumbnailUrl } from "@/utils/imageUtils";
-import Slogan from "../components/slogan";
+import MainPage from "../components/mainPage";
 import { Button } from "@/components/ui/button";
+import CampaignCard from "@/components/CampaignCard";
+
+const WINDOW_BREAKPOINT = 700;
 
 export default function Home() {
   const [campaigns, setCampaigns] = useState<Campaign[]>([]);
   const [loading, setLoading] = useState<boolean>(true); // Used to know when to show the skeleton loader
   const [currentPage, setCurrentPage] = useState<number>(1); // Current page
   const [hasMore, setHasMore] = useState<boolean>(true); // Indicates whether there are more campaigns to fetch
+  const [windowWidth, setWindowWidth] = useState(
+    typeof window !== "undefined" ? window.innerWidth : 0
+  );
 
   useEffect(() => {
     const fetchCampaigns = async () => {
@@ -57,60 +60,46 @@ export default function Home() {
   };
 
   useEffect(() => {
-    console.log("Campaigns:", campaigns);
-  }, [campaigns]);
+    const handleResize = () => setWindowWidth(window.innerWidth);
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
 
   return (
     <div>
+      {/* If the campaigns are loading, it should appear skeleton loader */}
       <div>
-        <Slogan />
-        <div className="flex justify-center items-center min-h-screen">
+        <MainPage />
+        <div>
           {loading && campaigns.length === 0 ? (
             <p>Loading campaigns...</p>
           ) : (
-            <div className="max-w-2xl w-full bg-white p-6 rounded-lg">
-              <ul>
-                {/* Map over the campaigns array and display each campaign */}
-                {campaigns.map((campaign, index) => (
-                  <li key={campaign.title} className="mb-4">
-                    <Link
-                      href={`/campaign/${campaign.title}`}
-                      className="block p-4 border rounded-lg"
-                    >
-                      <h2>Title: {campaign.title}</h2>
-                      <p>Short Description: {campaign.shortDesc}</p>
-                      <p>Quantity: {campaign.quantity}</p>
-                      <p>
-                        PublishedAt:{" "}
-                        {new Date(campaign.publishedAt).toLocaleDateString()}
-                      </p>
-                      <Image
-                        src={
-                          process.env.NEXT_PUBLIC_STRAPI_URL +
-                          getThumbnailUrl(campaign.image.url)
-                        }
-                        alt={campaign.title}
-                        width={400}
-                        height={300}
-                        priority={index < 4}
-                        className="w-64 h-48 object-cover rounded-lg mt-2"
-                      />
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+            <div>
+              {campaigns.map((campaign, idx) => {
+                let style = {};
+                let cardClass = "flex";
+                if (windowWidth < WINDOW_BREAKPOINT) {
+                  // For small screens, center cards vertically
+                  style = { marginLeft: "auto", marginRight: "auto" };
+                  cardClass = "flex justify-center";
+                } else {
+                  if (idx % 4 === 0) style = { marginLeft: "63.7%" };
+                  else if (idx % 4 === 1) style = { marginLeft: "13.3%" };
+                  else if (idx % 4 === 2) style = { marginLeft: "69.1%" };
+                  else if (idx % 4 === 3) style = { marginLeft: "6.1%" };
+                }
+
+                return (
+                  <div key={campaign.title} className={cardClass} style={style}>
+                    <CampaignCard campaign={campaign} />
+                  </div>
+                );
+              })}
               {hasMore && (
                 <Button onClick={loadMoreCampaigns} variant={"white"}>
                   And more
                 </Button>
               )}
-              <Image
-                src="assets/rightFade.svg"
-                alt="RF"
-                width={100} // Specify the width
-                height={50} // Specify the height
-                style={{ width: "auto", height: "auto" }}
-              />
             </div>
           )}
         </div>
