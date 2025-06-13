@@ -12,10 +12,10 @@ const textVariants = cva(
       font: {
         aenik: "font-family-[Aeonik_Pro_TRIAL]",
         beVietnam: "font-beVietnam",
-        test: "font-family-[Courier_New,_Courier,_monospace]"
+        test: "font-family-[Courier_New,_Courier,_monospace]",
       },
       size: {
-        h1: "text-[61px]",
+        h1: "text-6xl",
         h2: "text-[22px]",
         numbers: "text-[44px]",
         t1: "text-[16px]",

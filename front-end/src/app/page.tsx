@@ -6,49 +6,45 @@ import { getCampaigns } from "@/domain/api";
 import MainPage from "../components/mainPage";
 import { Button } from "@/components/ui/button";
 import CampaignCard from "@/components/CampaignCard";
+import { getMockCampaigns } from "@/components/mockdata";
 
 const WINDOW_BREAKPOINT = 700;
 
 export default function Home() {
   const [campaigns, setCampaigns] = useState<Campaign[]>([]);
-  const [loading, setLoading] = useState<boolean>(true); // Used to know when to show the skeleton loader
-  const [currentPage, setCurrentPage] = useState<number>(1); // Current page
-  const [hasMore, setHasMore] = useState<boolean>(true); // Indicates whether there are more campaigns to fetch
+  const [loading, setLoading] = useState<boolean>(true);
+  const [currentPage, setCurrentPage] = useState<number>(1);
+  const [hasMore, setHasMore] = useState<boolean>(true);
   const [windowWidth, setWindowWidth] = useState(
     typeof window !== "undefined" ? window.innerWidth : 0
   );
 
   useEffect(() => {
     const fetchCampaigns = async () => {
-      setLoading(true); // Set loading to true before starting the fetch
+      setLoading(true);
       try {
-        const campaignsData = await getCampaigns(currentPage);
+        const campaignsData = await getMockCampaigns(currentPage);
 
-        // Append new campaigns to the existing list
         setCampaigns((prevCampaigns) => {
-          // Create a Set of existing campaign IDs for quick lookup
           const existingIds = new Set(
             prevCampaigns.map((campaign) => campaign.id)
           );
 
-          // Filter out campaigns that already exist in the state
           const newCampaigns = campaignsData.filter(
             (campaign) => !existingIds.has(campaign.id)
           );
 
-          // Append only the unique campaigns
           return [...prevCampaigns, ...newCampaigns];
         });
 
-        // Check if there are more campaigns in the next page
         const nextPageData = await getCampaigns(currentPage + 1);
         if (nextPageData.length === 0) {
-          setHasMore(false); // No more campaigns to fetch
+          setHasMore(false);
         }
       } catch (error) {
         console.error("Error fetching campaigns:", error);
       } finally {
-        setLoading(false); // Set loading to false after the fetch is complete
+        setLoading(false);
       }
     };
 
@@ -56,7 +52,7 @@ export default function Home() {
   }, [currentPage]);
 
   const loadMoreCampaigns = () => {
-    setCurrentPage((prevPage) => prevPage + 1); // Increment the current page
+    setCurrentPage((prevPage) => prevPage + 1);
   };
 
   useEffect(() => {
@@ -65,44 +61,89 @@ export default function Home() {
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
+  const getImageAlignmentClass = (index: number) => {
+    return index % 2 === 0 ? "flex-row-reverse" : "flex-row";
+  };
+  const SnakeLine = ({ campaignCount }: { campaignCount: number }) => {
+    if (campaignCount < 2) return null;
+
+    let pathData = "";
+    const cardSpacing = 220;
+
+    for (let i = 0; i < campaignCount - 1; i++) {
+      const isEven = i % 2 === 0;
+      const startX = isEven ? 70 : 25;
+      const endX = isEven ? 20 : 75;
+      const startY = i * cardSpacing + 100;
+      const endY = (i + 1) * cardSpacing + 100;
+
+      if (i === 0) {
+        pathData += `M ${startX} ${startY}`;
+      }
+
+      // Draw straight line to middle point
+      const midY = startY + (endY - startY) / 2;
+      pathData += ` L ${startX} ${midY}`;
+      // Draw straight line to horizontal middle
+      pathData += ` L ${(startX + endX) / 2} ${midY}`;
+      // Draw straight line to end X position
+      pathData += ` L ${endX} ${midY}`;
+      // Draw straight line to end point
+      pathData += ` L ${endX} ${endY}`;
+    }
+
+    return (
+      <div className="absolute inset-0 pointer-events-none">
+        <svg
+          className="w-full h-full"
+          viewBox={`0 0 100 ${campaignCount * cardSpacing + 50}`}
+          preserveAspectRatio="none"
+        >
+          <path
+            d={pathData}
+            fill="none"
+            stroke="#d1d5db"
+            strokeWidth="2"
+            strokeLinejoin="round"
+            strokeLinecap="round"
+            vectorEffect="non-scaling-stroke"
+          />
+        </svg>
+      </div>
+    );
+  };
+
   return (
     <div>
-      {/* If the campaigns are loading, it should appear skeleton loader */}
-      <div>
-        <MainPage />
-        <div>
-          {loading && campaigns.length === 0 ? (
-            <p>Loading campaigns...</p>
-          ) : (
-            <div>
-              {campaigns.map((campaign, idx) => {
-                let style = {};
-                let cardClass = "flex";
-                if (windowWidth < WINDOW_BREAKPOINT) {
-                  // For small screens, center cards vertically
-                  style = { marginLeft: "auto", marginRight: "auto" };
-                  cardClass = "flex justify-center";
-                } else {
-                  if (idx % 4 === 0) style = { marginLeft: "63.7%" };
-                  else if (idx % 4 === 1) style = { marginLeft: "13.3%" };
-                  else if (idx % 4 === 2) style = { marginLeft: "69.1%" };
-                  else if (idx % 4 === 3) style = { marginLeft: "6.1%" };
-                }
-
-                return (
-                  <div key={campaign.title} className={cardClass} style={style}>
-                    <CampaignCard campaign={campaign} />
-                  </div>
-                );
-              })}
-              {hasMore && (
+      <MainPage />
+      <div className="mt-32">
+        {loading && campaigns.length === 0 ? (
+          <div className="flex justify-center py-8">
+            <p className="text-lg text-gray-600">Loading campaigns...</p>
+          </div>
+        ) : (
+          <div className="space-y-0 mx-auto relative">
+            <SnakeLine campaignCount={campaigns.length} />
+            {campaigns.map((campaign, idx) => (
+              <div key={campaign.title}>
+                <div
+                  className={`w-full flex ${getImageAlignmentClass(
+                    idx
+                  )} mb-6 z-[99999999999]`}
+                >
+                  <CampaignCard campaign={campaign} />
+                </div>
+              </div>
+            ))}
+            {hasMore && (
+              <div className="flex justify-center py-6">
                 <Button onClick={loadMoreCampaigns} variant={"white"}>
                   And more
                 </Button>
-              )}
-            </div>
-          )}
-        </div>
+              </div>
+            )}
+          </div>
+        )}
       </div>
     </div>
   );

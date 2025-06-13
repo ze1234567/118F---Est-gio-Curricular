@@ -5,11 +5,11 @@ import { Text } from "./ui/text";
 
 const Footer: React.FC = () => {
   return (
-    <footer className="w-full flex flex-col items-center mt-[120px] ">
+    <footer className="w-full flex flex-col items-center mt-[120px]">
       <div className="mt-[53px]">
         <Image src="assets/lineLogoLine.svg" alt="RF" width={549} height={12} />
       </div>
-      <div className="w-full flex flex-col items-center mt-[80px] text-center bg-gradient-to-b from-white to-[#FFF6E0] rounded-3xl">
+      <div className="w-full flex flex-col items-center mt-[80px] text-center bg-gradient-to-b from-white to-[#FFF6E0] rounded-3xl p-4">
         <div className="flex items-center justify-center space-x-4">
           <Text font="aenik" size="h1" color="black">
             Give with

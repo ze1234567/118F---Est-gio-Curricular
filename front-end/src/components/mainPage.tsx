@@ -8,20 +8,10 @@ const MainPage: React.FC = () => {
     <div className="pt-52 flex flex-col items-center ">
       <div id="donate" className="flex space-x-4 justify-center mb-[18px]">
         <Text font={"aenik"} size={"h1"} color={"black"}>
-          Join the
-        </Text>
-        <Image
-          src="/assets/gold.svg"
-          alt="RF"
-          width={1}
-          height={1}
-          style={{
-            transform: "translateY(4px)",
-            width: "auto",
-            height: "auto",
-          }}
-        />
-        <Text font={"aenik"} size={"h1"} color={"black"}>
+          Join the{" "}
+          <span className="bg-gradient-to-b from-[#C2860A] via-[#F8D07C] to-[#C2860A] bg-clip-text text-transparent">
+            Gold
+          </span>{" "}
           Standard of Giving
         </Text>
       </div>
@@ -87,10 +77,8 @@ const MainPage: React.FC = () => {
 
       <div className="flex space-x-2 items-center mt-[22px]">
         <Text font={"aenik"} color="black" size={"h2"}>
-          Empowering Communities Through
-        </Text>
-        <Text font={"aenik"} color="lightGrey" size={"h2"}>
-          Generosity
+          Empowering Communities Through{" "}
+          <span className="text-[#CCCCCC]">Generosity</span>
         </Text>
       </div>
 
@@ -101,42 +89,45 @@ const MainPage: React.FC = () => {
         </Text>
       </div>
 
-      <div style={{ height: "150px", width: "904px" }}>
-        <div
-          className="flex justify-center items-center space-x-[140px]"
-          style={{ height: "150px" }}
-        >
-          <div className="text-center">
+      <div className="mt-12 w-full max-w-[904px] mx-auto px-4">
+        <div className="flex flex-col md:flex-row justify-center items-center md:space-x-8 lg:space-x-[140px] space-y-8 md:space-y-0">
+          <div className="text-center w-full md:w-auto">
             <div className="flex justify-center items-center">
               <Text font={"beVietnam"} size={"numbers"} color="goldGradient">
                 $5m+
               </Text>
             </div>
-            <Text font={"aenik"} size={"t2"} color="grey">
-              In donations raised globally.
-            </Text>
+            <div className="flex justify-center">
+              <Text font={"aenik"} size={"t2"} color="grey">
+                In donations raised globally.
+              </Text>
+            </div>
           </div>
 
-          <div className="text-center">
+          <div className="text-center w-full md:w-auto">
             <div className="flex justify-center items-center">
               <Text font={"beVietnam"} size={"numbers"} color="goldGradient">
                 10,000+
               </Text>
             </div>
-            <Text font={"aenik"} size={"t2"} color="grey">
-              Individuals positively impacted.
-            </Text>
+            <div className="flex justify-center">
+              <Text font={"aenik"} size={"t2"} color="grey">
+                Individuals positively impacted.
+              </Text>
+            </div>
           </div>
 
-          <div className="text-center">
+          <div className="text-center w-full md:w-auto">
             <div className="flex justify-center items-center">
               <Text font={"beVietnam"} size={"numbers"} color="goldGradient">
                 200+
               </Text>
             </div>
-            <Text font={"aenik"} size={"t2"} color="grey">
-              Successful charity events.
-            </Text>
+            <div className="flex justify-center">
+              <Text font={"aenik"} size={"t2"} color="grey">
+                Successful charity events.
+              </Text>
+            </div>
           </div>
         </div>
       </div>
@@ -193,7 +184,7 @@ const MainPage: React.FC = () => {
           ></Image>
         </div>
       </div>
-      <div className="self-start mt-[293.33px] w-[457.26px] h-[245px]">
+      <div className="self-start mt-72 max-w-[450px]">
         <div>
           <Text
             font={"aenik"}

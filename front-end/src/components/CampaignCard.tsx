@@ -10,10 +10,7 @@ interface CampaignCardProps {
 export default function CampaignCard({ campaign }: CampaignCardProps) {
   return (
     <div className="w-[374.04px] h-[253px] overflow-hidden">
-      <Link
-        href={`/campaign/${campaign.title}`}
-        className="block rounded-lg"
-      >
+      <Link href={`/campaign/${campaign.title}`} className="block rounded-lg">
         <div
           className="w-[296px] h-[167px] rounded-lg overflow-hidden"
           style={{
@@ -21,10 +18,7 @@ export default function CampaignCard({ campaign }: CampaignCardProps) {
           }}
         >
           <Image
-            src={
-              process.env.NEXT_PUBLIC_STRAPI_URL +
-              getThumbnailUrl(campaign.image.url)
-            }
+            src={campaign.image.url}
             alt={campaign.title}
             width={296}
             height={167}

@@ -9,6 +9,10 @@ const nextConfig: NextConfig = {
         port: process.env.NEXT_API_PORT,
         pathname: process.env.NEXT_API_PATH,
       },
+      {
+        protocol: "https",
+        hostname: "images.unsplash.com",
+      },
     ],
   },
 };
