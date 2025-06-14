@@ -10,32 +10,20 @@ const Footer: React.FC = () => {
         <Image src="assets/lineLogoLine.svg" alt="RF" width={549} height={12} />
       </div>
       <div className="w-full flex flex-col items-center mt-[80px] text-center bg-gradient-to-b from-white to-[#FFF6E0] rounded-3xl p-4">
-        <div className="flex items-center justify-center space-x-4">
-          <Text font="aenik" size="h1" color="black">
-            Give with
-          </Text>
-          <Image
-            src="/assets/gold.svg"
-            alt="RF"
-            width={1}
-            height={1}
-            style={{
-              transform: "translateY(4px)",
-              width: "auto",
-              height: "auto",
-            }}
-          />
-          <Text font="aenik" size="h1" color="black">
+        <div className="flex justify-center w-full">
+          <Text font="aenik" size="h1" color="black" className="text-center">
+            Give with{" "}
+            <span className="bg-gradient-to-b from-[#C2860A] via-[#F8D07C] to-[#C2860A] bg-clip-text text-transparent">
+              Gold
+            </span>
             , Impact with Purpose
           </Text>
         </div>
         <div className="flex flex-col items-center mt-[18px]">
-          <Text font={"aenik"} size={"t1"} color="grey">
+          <Text font={"aenik"} size={"t1"} color="grey" className="text-center">
             Every donation—no matter how big or small—makes a difference. Join
-            us in turning wealth into hope
-          </Text>
-          <Text font={"aenik"} size={"t1"} color="grey">
-            and kindness. Click below to be part of something golden.
+            us in turning wealth into hope and kindness. Click below to be part
+            of something golden.
           </Text>
         </div>
         <div className="mt-[37px] mb-[136px]">

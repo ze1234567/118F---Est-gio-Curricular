@@ -153,7 +153,7 @@ const MainPage: React.FC = () => {
         </div>
         <div className="flex justify-center mt-[10px]">
           <Text font={"aenik"} size={"t2"} color="grey">
-            We’re proud to work with some of the most trusted names in
+            We're proud to work with some of the most trusted names in
             philanthropy and business.
           </Text>
         </div>
