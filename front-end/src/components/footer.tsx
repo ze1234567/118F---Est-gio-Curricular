@@ -21,7 +21,7 @@ const Footer: React.FC = () => {
         </div>
         <div className="flex flex-col items-center mt-[18px]">
           <Text font={"aenik"} size={"t1"} color="grey" className="text-center">
-            Every donation—no matter how big or small—makes a difference. Join
+            Every donation - no matter how big or small - makes a difference. Join
             us in turning wealth into hope and kindness. Click below to be part
             of something golden.
           </Text>

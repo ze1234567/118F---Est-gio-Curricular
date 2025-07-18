@@ -15,91 +15,234 @@ export const mockCampaigns: Campaign[] = [
   },
   {
     id: "2",
-    title: "Build Schools in Rural Areas",
-    quantity: 850,
-    shortDesc: "Education for children in underserved communities",
+    title: "Clean Water for All",
+    quantity: 900,
+    shortDesc: "Providing clean water to remote villages",
     longDesc:
-      "Support our initiative to build modern schools and provide quality education to children in rural areas. Your contribution will help construct classrooms, provide learning materials, and train local teachers to ensure sustainable educational development.",
+      "Support our efforts to build wells and water purification systems in areas lacking access to clean water.",
     image: {
-      url: "https://images.unsplash.com/photo-1497486751825-1233686d5d80?w=400&h=300&fit=crop",
+      url: "https://images.unsplash.com/photo-1464983953574-0892a716854b?w=400&h=300&fit=crop",
     },
-    publishedAt: "2024-12-10T14:20:00Z",
+    publishedAt: "2024-12-10T09:00:00Z",
   },
   {
     id: "3",
-    title: "Emergency Disaster Relief Fund",
-    quantity: 2100,
-    shortDesc: "Immediate aid for natural disaster victims",
+    title: "Education for Every Child",
+    quantity: 1500,
+    shortDesc: "Building schools in rural communities",
     longDesc:
-      "When disaster strikes, every minute counts. Our emergency relief fund provides immediate assistance including food, water, medical supplies, and temporary shelter to families affected by natural disasters. Help us be ready to respond when communities need us most.",
+      "Help us construct and supply schools so every child can receive a quality education.",
     image: {
-      url: "https://images.unsplash.com/photo-1745874864678-f464940bb513?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      url: "https://images.unsplash.com/photo-1503676382389-4809596d5290?w=400&h=300&fit=crop",
     },
-    publishedAt: "2024-12-08T09:15:00Z",
+    publishedAt: "2024-12-05T08:00:00Z",
   },
   {
     id: "4",
-    title: "Clean Water for All",
-    quantity: 675,
-    shortDesc: "Providing safe drinking water worldwide",
+    title: "Medical Aid for Refugees",
+    quantity: 800,
+    shortDesc: "Delivering medical supplies to refugee camps",
     longDesc:
-      "Access to clean water is a basic human right. Our campaign focuses on building wells, installing water purification systems, and educating communities about water safety. Together, we can ensure that no one has to walk miles for clean water.",
+      "Your donation helps us provide essential medicines and healthcare to displaced families.",
     image: {
-      url: "https://images.unsplash.com/photo-1541844053589-346841d0b34c?w=400&h=300&fit=crop",
+      url: "https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?w=400&h=300&fit=crop",
     },
-    publishedAt: "2024-12-05T16:45:00Z",
+    publishedAt: "2024-11-30T12:00:00Z",
   },
   {
     id: "5",
-    title: "Mental Health Support Program",
-    quantity: 920,
-    shortDesc: "Breaking the stigma around mental health",
+    title: "Solar Power for Schools",
+    quantity: 600,
+    shortDesc: "Bringing renewable energy to classrooms",
     longDesc:
-      "Mental health matters. Our program provides free counseling services, support groups, and educational workshops to help individuals overcome mental health challenges. We're working to create a world where seeking help is seen as a sign of strength.",
+      "Help us install solar panels in schools to provide reliable electricity and promote sustainability.",
     image: {
-      url: "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=400&h=300&fit=crop",
+      url: "https://images.unsplash.com/photo-1465101046530-73398c7f28ca?w=400&h=300&fit=crop",
     },
-    publishedAt: "2024-12-03T11:30:00Z",
+    publishedAt: "2024-11-25T15:00:00Z",
   },
   {
     id: "6",
-    title: "Renewable Energy Initiative",
-    quantity: 1450,
-    shortDesc: "Powering communities with solar energy",
+    title: "Food Security Initiative",
+    quantity: 1200,
+    shortDesc: "Supporting local farmers and food banks",
     longDesc:
-      "Transition communities to sustainable energy sources through solar panel installations and wind power projects. Our initiative not only reduces carbon emissions but also provides affordable, reliable energy to underserved areas while creating local jobs.",
+      "Your support helps us distribute food and resources to families in need.",
     image: {
-      url: "https://images.unsplash.com/photo-1509391366360-2e959784a276?w=400&h=300&fit=crop",
+      url: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=400&h=300&fit=crop",
     },
-    publishedAt: "2024-11-28T13:20:00Z",
+    publishedAt: "2024-11-20T11:00:00Z",
   },
   {
     id: "7",
-    title: "Feed the Hungry Campaign",
-    quantity: 1800,
-    shortDesc: "Fighting food insecurity in local communities",
+    title: "Disaster Relief Fund",
+    quantity: 2000,
+    shortDesc: "Rapid response to natural disasters",
     longDesc:
-      "No one should go to bed hungry. Our food security campaign partners with local food banks, community kitchens, and farms to ensure nutritious meals reach those who need them most. Every dollar donated provides multiple meals to families in need.",
+      "We provide emergency aid and supplies to communities affected by floods, earthquakes, and storms.",
     image: {
-      url: "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=400&h=300&fit=crop",
+      url: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=400&h=300&fit=crop",
     },
-    publishedAt: "2024-11-25T08:00:00Z",
+    publishedAt: "2024-11-18T09:00:00Z",
   },
   {
     id: "8",
-    title: "Wildlife Conservation Project",
-    quantity: 725,
-    shortDesc: "Protecting endangered species and their habitats",
+    title: "Tree Planting Campaign",
+    quantity: 1100,
+    shortDesc: "Reforesting areas affected by wildfires",
     longDesc:
-      "Join us in protecting endangered species through habitat conservation, anti-poaching efforts, and community education programs. Our work spans across multiple continents to ensure that future generations can witness the beauty of wildlife in their natural environments.",
+      "Help reforest areas devastated by wildfires. Your contribution funds the planting and nurturing of new trees, promoting biodiversity and restoring vital ecosystems for future generations.",
     image: {
-      url: "https://images.unsplash.com/photo-1549366021-9f761d040a94?w=400&h=300&fit=crop",
+      url: "https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?w=400&h=300&fit=crop",
     },
-    publishedAt: "2024-11-22T15:10:00Z",
+    publishedAt: "2024-11-16T09:00:00Z",
+  },
+  {
+    id: "9",
+    title: "Women's Empowerment Initiative",
+    quantity: 980,
+    shortDesc: "Supporting women's education and entrepreneurship",
+    longDesc:
+      "Empower women in disadvantaged communities by funding educational programs and entrepreneurship training. Your support helps build sustainable futures and equality.",
+    image: {
+      url: "https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=400&h=300&fit=crop",
+    },
+    publishedAt: "2024-11-15T11:25:00Z",
+  },
+  {
+    id: "10",
+    title: "Animal Rescue and Adoption",
+    quantity: 1300,
+    shortDesc: "Rescuing abandoned pets and finding loving homes",
+    longDesc:
+      "Support the rescue, rehabilitation, and adoption of abandoned pets. Each donation helps provide medical care, food, and shelter until we find them a forever home.",
+    image: {
+      url: "https://images.unsplash.com/photo-1518020382113-a7e8fc38eac9?w=400&h=300&fit=crop",
+    },
+    publishedAt: "2024-11-12T14:00:00Z",
+  },
+  {
+    id: "11",
+    title: "Youth Sports and Activities",
+    quantity: 760,
+    shortDesc: "Promoting healthy lifestyles through sports",
+    longDesc:
+      "Help provide sporting equipment and training to children in underserved communities, fostering teamwork, health, and confidence.",
+    image: {
+      url: "https://images.unsplash.com/photo-1571260898938-0fe5057e7208?w=400&h=300&fit=crop",
+    },
+    publishedAt: "2024-11-10T08:45:00Z",
+  },
+  {
+    id: "12",
+    title: "Arts for All Program",
+    quantity: 500,
+    shortDesc: "Making art accessible to everyone",
+    longDesc:
+      "Fund arts education and workshops to ensure everyone, regardless of economic status, can experience and create art. Your donation supports local artists and inclusive programs.",
+    image: {
+      url: "https://images.unsplash.com/photo-1490971588422-52f6262a2375?w=400&h=300&fit=crop",
+    },
+    publishedAt: "2024-11-07T16:20:00Z",
+  },
+  {
+    id: "13",
+    title: "Tech for Tomorrow",
+    quantity: 850,
+    shortDesc: "Bringing technology to rural schools",
+    longDesc:
+      "Help us provide computers and internet access to students in remote areas, preparing them for the future.",
+    image: {
+      url: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=400&h=300&fit=crop",
+    },
+    publishedAt: "2024-11-05T10:00:00Z",
+  },
+  {
+    id: "14",
+    title: "Clean Water for All",
+    quantity: 900,
+    shortDesc: "Providing clean water to remote villages",
+    longDesc:
+      "Support the construction of wells and water filtration systems in remote villages. Your donation ensures access to safe drinking water and improved health for entire communities.",
+    image: {
+      url: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=400&h=300&fit=crop",
+    },
+    publishedAt: "2024-10-30T13:10:00Z",
+  },
+  {
+    id: "15",
+    title: "Tech for Education",
+    quantity: 1200,
+    shortDesc: "Bringing technology to classrooms",
+    longDesc:
+      "Help equip schools with computers and internet access, empowering students with digital skills for the future. Your support bridges the digital divide.",
+    image: {
+      url: "https://images.unsplash.com/photo-1513258496099-48168024aec0?w=400&h=300&fit=crop",
+    },
+    publishedAt: "2024-10-25T09:40:00Z",
+  },
+  {
+    id: "16",
+    title: "Food Security Initiative",
+    quantity: 1050,
+    shortDesc: "Fighting hunger in urban areas",
+    longDesc:
+      "Join us in fighting hunger by supporting food banks and meal programs in urban communities. Every donation helps provide nutritious meals to families in need.",
+    image: {
+      url: "https://images.unsplash.com/photo-1464983953574-0892a716854b?w=400&h=300&fit=crop",
+    },
+    publishedAt: "2024-10-20T17:55:00Z",
+  },
+  {
+    id: "17",
+    title: "Disaster Relief Fund",
+    quantity: 1500,
+    shortDesc: "Emergency aid for disaster victims",
+    longDesc:
+      "Provide immediate relief to victims of natural disasters. Your contribution supplies food, shelter, and medical care to those affected by floods, earthquakes, and storms.",
+    image: {
+      url: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=400&h=300&fit=crop",
+    },
+    publishedAt: "2024-10-15T12:20:00Z",
+  },
+  {
+    id: "18",
+    title: "Senior Care Support",
+    quantity: 800,
+    shortDesc: "Caring for the elderly in our community",
+    longDesc:
+      "Help provide essential services and companionship to seniors living alone. Your donation funds home visits, medical care, and social activities for the elderly.",
+    image: {
+      url: "https://images.unsplash.com/photo-1465101046530-73398c7f28ca?w=400&h=300&fit=crop",
+    },
+    publishedAt: "2024-10-10T15:35:00Z",
+  },
+  {
+    id: "19",
+    title: "Refugee Assistance Program",
+    quantity: 950,
+    shortDesc: "Supporting refugees with housing and jobs",
+    longDesc:
+      "Help refugees rebuild their lives by providing housing, job training, and language classes. Your support creates hope and opportunity for displaced families.",
+    image: {
+      url: "https://images.unsplash.com/photo-1519125323398-675f0ddb6308?w=400&h=300&fit=crop",
+    },
+    publishedAt: "2024-10-05T11:50:00Z",
+  },
+  {
+    id: "20",
+    title: "Mental Health Awareness",
+    quantity: 700,
+    shortDesc: "Promoting mental health education and support",
+    longDesc:
+      "Support mental health initiatives that provide education, counseling, and crisis intervention. Your donation helps break the stigma and offers hope to those in need.",
+    image: {
+      url: "https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?w=400&h=300&fit=crop",
+    },
+    publishedAt: "2024-10-01T08:15:00Z",
   },
 ];
 
-// Mock API function to simulate pagination
 export const getMockCampaigns = (
   page: number = 1,
   pageSize: number = 4

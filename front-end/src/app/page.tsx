@@ -7,17 +7,13 @@ import MainPage from "../components/mainPage";
 import { Button } from "@/components/ui/button";
 import CampaignCard from "@/components/CampaignCard";
 import { getMockCampaigns } from "@/components/mockdata";
-
-const WINDOW_BREAKPOINT = 700;
+import path from "path";
 
 export default function Home() {
   const [campaigns, setCampaigns] = useState<Campaign[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [hasMore, setHasMore] = useState<boolean>(true);
-  const [windowWidth, setWindowWidth] = useState(
-    typeof window !== "undefined" ? window.innerWidth : 0
-  );
 
   useEffect(() => {
     const fetchCampaigns = async () => {
@@ -55,48 +51,42 @@ export default function Home() {
     setCurrentPage((prevPage) => prevPage + 1);
   };
 
-  useEffect(() => {
-    const handleResize = () => setWindowWidth(window.innerWidth);
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
-
   const getImageAlignmentClass = (index: number) => {
     return index % 2 === 0 ? "flex-row-reverse" : "flex-row";
   };
+
   const SnakeLine = ({ campaignCount }: { campaignCount: number }) => {
-    if (campaignCount < 2) return null;
+    if (campaignCount < 4) return null;
 
-    let pathData = "";
-    const cardSpacing = 220;
+    const cardSpacing = 277; // Size of the card + spacing
+    const svgHeight = (campaignCount + 1) * cardSpacing; // Height grows as campaigns load
+    const rightX = 64;
+    const leftX = 30;
 
+    let pathData = `M ${rightX} 0`;
+    
     for (let i = 0; i < campaignCount - 1; i++) {
       const isEven = i % 2 === 0;
-      const startX = isEven ? 70 : 25;
-      const endX = isEven ? 20 : 75;
-      const startY = i * cardSpacing + 100;
-      const endY = (i + 1) * cardSpacing + 100;
+      const startX = isEven ? rightX : leftX;
+      const startY = i * cardSpacing;
 
-      if (i === 0) {
-        pathData += `M ${startX} ${startY}`;
-      }
+      const endX = isEven ? leftX : rightX;
+      const endY = (i + 1) * cardSpacing;
 
-      // Draw straight line to middle point
-      const midY = startY + (endY - startY) / 2;
-      pathData += ` L ${startX} ${midY}`;
-      // Draw straight line to horizontal middle
-      pathData += ` L ${(startX + endX) / 2} ${midY}`;
-      // Draw straight line to end X position
-      pathData += ` L ${endX} ${midY}`;
-      // Draw straight line to end point
+      pathData += ` L ${startX} ${startY + cardSpacing * 0.6}`; // *0.6 will put the vertical line aligned with the Image
       pathData += ` L ${endX} ${endY}`;
     }
+
+    // Draw last segment for segment conclusion
+    pathData += ` L ${leftX} ${campaignCount * cardSpacing}`;
+    pathData += ` L ${rightX} ${campaignCount * cardSpacing}`;
 
     return (
       <div className="absolute inset-0 pointer-events-none">
         <svg
-          className="w-full h-full"
-          viewBox={`0 0 100 ${campaignCount * cardSpacing + 50}`}
+          className="w-full"
+          height={svgHeight}
+          viewBox={`0 0 100 ${svgHeight}`}
           preserveAspectRatio="none"
         >
           <path
@@ -114,7 +104,29 @@ export default function Home() {
   };
 
   return (
-    <div>
+    <div style={{ position: "relative" }}>
+      {/* <div
+        style={{
+          position: "absolute",
+          top: "64px", // Adjust based on your header height
+          right: 0, // flush with the right edge of the div
+          height: "100%",
+          pointerEvents: "none",
+        }}
+      >
+        <svg height="100%" width="12" style={{ display: "block" }}>
+          <circle cx="12" cy="6" r="5" fill="#E0E2E6" />
+          <line
+            x1="12"
+            x2="12"
+            y1="6"
+            y2="100%"
+            stroke="#E0E2E6"
+            strokeWidth="2"
+          />
+        </svg>
+      </div> */}
+
       <MainPage />
       <div className="mt-32">
         {loading && campaigns.length === 0 ? (
