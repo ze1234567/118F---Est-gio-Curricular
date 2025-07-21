@@ -3,8 +3,7 @@
 import React from "react";
 import { Button } from "./ui/button";
 import Image from "next/image";
-//Page header component
-//Faltam links
+
 const Header: React.FC = () => {
   return (
     <header>

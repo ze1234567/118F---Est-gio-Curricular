@@ -7,17 +7,21 @@ import MainPage from "../components/mainPage";
 import { Button } from "@/components/ui/button";
 import CampaignCard from "@/components/CampaignCard";
 import { getMockCampaigns } from "@/components/mockdata";
-import path from "path";
+import { Skeleton } from "@/components/ui/skeleton";
 
 export default function Home() {
   const [campaigns, setCampaigns] = useState<Campaign[]>([]);
-  const [loading, setLoading] = useState<boolean>(true);
+  const [loading, setLoading] = useState<boolean>(true); // Force loading true for test
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [hasMore, setHasMore] = useState<boolean>(true);
 
   useEffect(() => {
     const fetchCampaigns = async () => {
       setLoading(true);
+
+      // Add a 1-second delay to see the skeleton loaders
+      await new Promise((resolve) => setTimeout(resolve, 2000));
+
       try {
         const campaignsData = await getMockCampaigns(currentPage);
 
@@ -64,7 +68,7 @@ export default function Home() {
     const leftX = 30;
 
     let pathData = `M ${rightX} 0`;
-    
+
     for (let i = 0; i < campaignCount - 1; i++) {
       const isEven = i % 2 === 0;
       const startX = isEven ? rightX : leftX;
@@ -130,8 +134,64 @@ export default function Home() {
       <MainPage />
       <div className="mt-32">
         {loading && campaigns.length === 0 ? (
-          <div className="flex justify-center py-8">
-            <p className="text-lg text-gray-600">Loading campaigns...</p>
+          <div className="flex flex-col w-full space-y-10">
+            <div
+              className="flex flex-col"
+              style={{ alignItems: "flex-end", marginRight: "78px" }}
+            >
+              <div>
+                <div>
+                  <Skeleton className="h-42 w-74" />
+                </div>
+                <div className="mt-[20px]">
+                  <Skeleton className="h-[21px] w-70" />
+                </div>
+                <div className="mt-1">
+                  <Skeleton className="h-[15px] w-50" />
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div>
+                <Skeleton className="h-42 w-74" />
+              </div>
+              <div className="mt-[20px]">
+                <Skeleton className="h-[21px] w-70" />
+              </div>
+              <div className="mt-1">
+                <Skeleton className="h-[15px] w-50" />
+              </div>
+            </div>
+
+            <div
+              className="flex flex-col"
+              style={{ alignItems: "flex-end", marginRight: "78px" }}
+            >
+            <div>
+              <div>
+                <Skeleton className="h-42 w-74" />
+              </div>
+              <div className="mt-[20px]">
+                <Skeleton className="h-[21px] w-70" />
+              </div>
+              <div className="mt-1">
+                <Skeleton className="h-[15px] w-50" />
+              </div>
+            </div>
+            </div>
+
+            <div>
+              <div>
+                <Skeleton className="h-42 w-74" />
+              </div>
+              <div className="mt-[20px]">
+                <Skeleton className="h-[21px] w-70" />
+              </div>
+              <div className="mt-1">
+                <Skeleton className="h-[15px] w-50" />
+              </div>
+            </div>
           </div>
         ) : (
           <div className="space-y-0 mx-auto relative">

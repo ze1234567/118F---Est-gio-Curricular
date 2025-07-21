@@ -1,7 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Campaign } from "@/domain/types";
-import { getThumbnailUrl } from "@/utils/imageUtils";
 
 interface CampaignCardProps {
   campaign: Campaign;
@@ -27,7 +26,7 @@ export default function CampaignCard({ campaign }: CampaignCardProps) {
           />
         </div>
         <div className="flex flex-row mt-5 m space-x-1">
-          <div className="">
+          <div>
             <p
               className="text-[#CCCCCC] text-[14px]"
               style={{ fontFamily: "Aenik Pro Trial, sans-serif" }}
